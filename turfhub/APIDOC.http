@@ -1,0 +1,110 @@
+#===================accounts==============
+
+#api call for creating admin user
+###
+POST http://127.0.0.1:8000/owner/register/
+Content-Type: application/json
+
+{
+  "username":"admin",
+  "email":"admin@gmail.com",
+  "password":"admin@123"
+}
+
+
+#api call for creating player user
+###
+POST http://127.0.0.1:8000/player/register/
+Content-Type: application/json
+
+{
+  "username":"player",
+  "email":"player@gmail.com",
+  "password":"player@123"
+}
+
+#===========================Turf============
+
+#api call for listing turf
+###
+GET http://127.0.0.1:8000/turf/
+Accept: application/json
+Authorization: Basic admin:admin@123
+
+#api call for adding turf
+###
+POST http://127.0.0.1:8000/turf/
+Content-Type: application/json
+Authorization: Basic admin:admin@123
+
+{
+    "name":"tackle",
+    "location":"vadakkekad,Thrissur",
+    "address":"tackle ,vadakkekad , thrissur",
+    "description":"5s football ground ",
+    "opening_time":"06:00",
+    "closing_time":"12:00",
+    "day_price":600,
+    "night_price":800,
+    "facilities":"parking , rest room, ground boy support"
+  
+}
+
+#api call for fetcthing turf detail
+###
+GET http://127.0.0.1:8000/turf/3/
+Accept: application/json
+Authorization: Basic admin:admin@123
+#api call for update turf 
+###
+PUT http://127.0.0.1:8000/turf/3/
+Content-Type: application/json
+Authorization: Basic admin:admin@123
+
+{
+  "id": 3,
+  "name": "JSK",
+  "location": "Thiroor , Thrissur, pottore",
+  "address": "jsk , thiroor , thrissur",
+  "description": "soil ground 360",
+  "opening_time": "06:00:00",
+  "closing_time": "23:45:00",
+  "day_price": "750.00",
+  "night_price": "1550.00",
+  "facilities": "parking , rest room, ground boy support"
+}
+
+#api call for delete turf
+###
+DELETE  http://127.0.0.1:8000/turf/1/
+Accept: application/json
+Authorization: Basic admin:admin@123
+
+
+
+#============booking============
+#api call for create booking
+###
+POST http://127.0.0.1:8000/booking/
+Content-Type: application/json
+Authorization: Basic player:player@123
+
+{
+  "name":"vishnu",
+  "phone":"9834455654",
+  "email":"vishnu@gmail.com",
+  "turf":7,
+  "match_date":"2026-11-25",
+  "duration":4,
+  "start_time":"06:00"
+}
+
+#api call for booking summary
+###
+POST http://127.0.0.1:8000/booking/summary/
+Content-Type: application/json
+
+{
+  "turf":5,
+  "match_date":"2026-11-14"
+}
